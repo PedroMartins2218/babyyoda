@@ -1,0 +1,85 @@
+:root {
+  --green: #A0D6A1;
+  --pink:  #D08791;
+}
+
+html {
+  background: linear-gradient(to bottom right, #DDE8E2AA, #DDE9C5AA);
+  height: 100%;
+  display: flex;
+}
+
+body {
+  margin: auto; /* centraliza na tela */
+}
+
+/* CABEÇA + OLHOS */
+.baby-yoda {
+  width: 10em;  /* aumentei um pouco pra caber os dois olhos */
+  height: 6em;
+  border-radius: 5em 5em 6em 6em;
+  background: var(--green);
+  position: relative;
+
+  /* 4 camadas de gradiente = 2 olhos (cada olho = brilho branco + pupila preta) */
+  background-image:
+    radial-gradient(circle at 2.5em 2em, #fff, #fff 0.25em, transparent 0.3em),
+    radial-gradient(circle at 2em 2.5em, #000, #000 0.9em, transparent 1em),
+    radial-gradient(circle at 7.5em 2em, #fff, #fff 0.25em, transparent 0.3em),
+    radial-gradient(circle at 7em 2.5em, #000, #000 0.9em, transparent 1em);
+
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
+
+  animation: eyes 2s cubic-bezier(.8,.02,.2,.96) infinite alternate;
+}
+
+/* ORELHAS */
+.baby-yoda::before,
+.baby-yoda::after {
+  content: "";
+  display: block;
+  width: 6em;
+  height: 2em;
+  background: var(--pink);
+  border-top: .5em solid var(--green);
+  position: absolute;
+  top: 1em;
+  z-index: -1;
+  border-radius: 2em 1em;
+  animation: ears 2s cubic-bezier(.8,.02,.2,.96) infinite alternate;
+}
+
+.baby-yoda::before {
+  --rotate: 20deg;
+  right: 100%;
+  transform-origin: center right;
+  transform: rotate(var(--rotate));
+  border-bottom-left-radius: 9em 4em;
+}
+
+.baby-yoda::after {
+  --rotate: -20deg;
+  left: 100%;
+  transform-origin: center left;
+  transform: rotate(var(--rotate));
+  border-bottom-right-radius: 9em 4em;
+}
+
+/* ANIMAÇÕES */
+@keyframes eyes {
+  to {
+    /* “piscar”: reduz altura dos dois olhos */
+    background-image:
+      radial-gradient(circle at 2.5em 2em, #fff, #fff 0.25em, transparent 0.3em),
+      radial-gradient(circle at 2em 2.5em, #000, #000 0.9em, transparent 1em),
+      radial-gradient(circle at 7.5em 2em, #fff, #fff 0.25em, transparent 0.3em),
+      radial-gradient(circle at 7em 2.5em, #000, #000 0.9em, transparent 1em);
+    background-size: 2.75em 1.5em, 2.75em 1.5em, 2.75em 1.5em, 2.75em 1.5em;
+  }
+}
+
+@keyframes ears {
+  to {
+    transform: rotate(calc(var(--rotate) + 10deg));
+  }
+}
